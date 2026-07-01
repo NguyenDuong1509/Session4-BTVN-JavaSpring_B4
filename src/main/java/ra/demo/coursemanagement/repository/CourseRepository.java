@@ -2,6 +2,7 @@ package ra.demo.coursemanagement.repository;
 
 import org.springframework.stereotype.Repository;
 import ra.demo.coursemanagement.model.entity.Course;
+import ra.demo.coursemanagement.model.entity.CourseStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,8 +14,8 @@ public class CourseRepository {
     private long idCounter = 103;
 
     public CourseRepository() {
-        courses.add(new Course(101L, "Lập trình Java", "Active", 1L));
-        courses.add(new Course(102L, "Cơ sở dữ liệu", "Active", 2L));
+        courses.add(new Course(101L, "Lập trình Java", CourseStatus.ACTIVE, 1L));
+        courses.add(new Course(102L, "Cơ sở dữ liệu", CourseStatus.ACTIVE, 2L));
     }
 
     public List<Course> findAll() {

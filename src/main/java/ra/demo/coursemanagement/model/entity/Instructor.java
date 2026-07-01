@@ -1,8 +1,18 @@
 package ra.demo.coursemanagement.model.entity;
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "instructors")
 public class Instructor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(length = 100, nullable = false)
     private String name;
+
+    @Column(nullable = false)
     private String email;
 
     public Instructor() {

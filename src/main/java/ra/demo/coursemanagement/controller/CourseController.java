@@ -32,7 +32,6 @@ public class CourseController {
             Course course = courseService.getCourseById(id);
             return ResponseEntity.ok(new ApiResponse<>(true, "Lấy thông tin thành công", course));
         } catch (RuntimeException e) {
-            // Bắt ngoại lệ và trả về thông báo lỗi "Course not found"
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                     .body(new ApiResponse<>(false, e.getMessage(), null));
         }
@@ -41,7 +40,7 @@ public class CourseController {
     @PostMapping
     public ResponseEntity<ApiResponse<Course>> createCourse(@RequestBody Course course) {
         if (course.getTitle() == null || course.getTitle().isBlank()
-                || course.getStatus() == null || course.getStatus().isBlank()
+                || course.getStatus() == null
                 || course.getInstructorId() == null) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
@@ -54,7 +53,7 @@ public class CourseController {
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable Long id, @RequestBody Course course) {
         if (course.getTitle() == null || course.getTitle().isBlank()
-                || course.getStatus() == null || course.getStatus().isBlank()
+                || course.getStatus() == null
                 || course.getInstructorId() == null) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
