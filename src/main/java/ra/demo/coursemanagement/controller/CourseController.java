@@ -41,7 +41,7 @@ public class CourseController {
     public ResponseEntity<ApiResponse<Course>> createCourse(@RequestBody Course course) {
         if (course.getTitle() == null || course.getTitle().isBlank()
                 || course.getStatus() == null
-                || course.getInstructorId() == null) {
+                || course.getInstructor() == null) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
         }
@@ -54,7 +54,7 @@ public class CourseController {
     public ResponseEntity<ApiResponse<Course>> updateCourse(@PathVariable Long id, @RequestBody Course course) {
         if (course.getTitle() == null || course.getTitle().isBlank()
                 || course.getStatus() == null
-                || course.getInstructorId() == null) {
+                || course.getInstructor() == null) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
         }

@@ -3,6 +3,7 @@ package ra.demo.coursemanagement.repository;
 import org.springframework.stereotype.Repository;
 import ra.demo.coursemanagement.model.entity.Course;
 import ra.demo.coursemanagement.model.entity.CourseStatus;
+import ra.demo.coursemanagement.model.entity.Instructor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,8 +15,10 @@ public class CourseRepository {
     private long idCounter = 103;
 
     public CourseRepository() {
-        courses.add(new Course(101L, "Lập trình Java", CourseStatus.ACTIVE, 1L));
-        courses.add(new Course(102L, "Cơ sở dữ liệu", CourseStatus.ACTIVE, 2L));
+        courses.add(new Course(101L, "Lập trình Java", CourseStatus.ACTIVE,
+                new Instructor(1L, "Nguyen Van A", "nva@example.com")));
+        courses.add(new Course(102L, "Cơ sở dữ liệu", CourseStatus.ACTIVE,
+                new Instructor(2L, "Tran Thi B", "ttb@example.com")));
     }
 
     public List<Course> findAll() {
@@ -40,7 +43,7 @@ public class CourseRepository {
 
         existing.setTitle(updatedCourse.getTitle());
         existing.setStatus(updatedCourse.getStatus());
-        existing.setInstructorId(updatedCourse.getInstructorId());
+        existing.setInstructor(updatedCourse.getInstructor());
         return existing;
     }
 

@@ -1,5 +1,10 @@
 package ra.demo.coursemanagement.model.entity;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "instructors")
@@ -14,6 +19,10 @@ public class Instructor {
 
     @Column(nullable = false)
     private String email;
+
+    @OneToMany(mappedBy = "instructor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<Course> courses = new ArrayList<>();
 
     public Instructor() {
     }
