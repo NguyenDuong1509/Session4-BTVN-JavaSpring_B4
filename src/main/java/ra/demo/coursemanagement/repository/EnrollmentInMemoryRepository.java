@@ -11,12 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-@Repository
-public class EnrollmentRepository {
+public class EnrollmentInMemoryRepository {
     private final List<StudentEnrollment> enrollments = new ArrayList<>();
     private long idCounter = 1003;
 
-    public EnrollmentRepository() {
+    public EnrollmentInMemoryRepository() {
         Student student1 = new Student(1001L, "Nguyen Van C", "nvc@example.com");
         Student student2 = new Student(1002L, "Tran Thi D", "ttd@example.com");
         Instructor instructor1 = new Instructor(1L, "Nguyen Van A", "nva@example.com");

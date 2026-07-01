@@ -26,11 +26,14 @@ public class InstructorService {
     }
 
     public Instructor createInstructor(Instructor instructor) {
-        return instructorRepository.create(instructor);
+        return instructorRepository.save(instructor);
     }
 
     public Instructor updateInstructor(Long id, Instructor instructor) {
-        return instructorRepository.update(id, instructor);
+        Instructor existing = getInstructorById(id);
+        existing.setName(instructor.getName());
+        existing.setEmail(instructor.getEmail());
+        return instructorRepository.save(existing);
     }
 
     public Instructor deleteInstructorById(Long id) {

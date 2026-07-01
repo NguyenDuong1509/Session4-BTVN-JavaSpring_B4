@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ra.demo.coursemanagement.model.entity.Instructor;
+import ra.demo.coursemanagement.model.request.InstructorCreateRequest;
 import ra.demo.coursemanagement.model.response.ApiResponse;
 import ra.demo.coursemanagement.service.InstructorService;
 
@@ -38,26 +39,32 @@ public class InstructorController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody Instructor instructor) {
-        if (instructor.getName() == null || instructor.getName().isBlank()
-                || instructor.getEmail() == null || instructor.getEmail().isBlank()) {
+    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody InstructorCreateRequest request) {
+        if (request.getName() == null || request.getName().isBlank()
+                || request.getEmail() == null || request.getEmail().isBlank()) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
         }
+        Instructor instructor = new Instructor();
+        instructor.setName(request.getName());
+        instructor.setEmail(request.getEmail());
         Instructor created = instructorService.createInstructor(instructor);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse<>(true, "Thêm mới thành công", created));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable Long id, @RequestBody Instructor instructor) {
-        if (instructor.getName() == null || instructor.getName().isBlank()
-                || instructor.getEmail() == null || instructor.getEmail().isBlank()) {
+    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable Long id, @RequestBody InstructorCreateRequest request) {
+        if (request.getName() == null || request.getName().isBlank()
+                || request.getEmail() == null || request.getEmail().isBlank()) {
             return ResponseEntity.badRequest()
                     .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
         }
 
         try {
+            Instructor instructor = new Instructor();
+            instructor.setName(request.getName());
+            instructor.setEmail(request.getEmail());
             Instructor updated = instructorService.updateInstructor(id, instructor);
             return ResponseEntity.ok(new ApiResponse<>(true, "Cập nhật thành công", updated));
         } catch (RuntimeException e) {

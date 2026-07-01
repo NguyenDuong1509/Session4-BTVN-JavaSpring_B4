@@ -26,11 +26,15 @@ public class CourseService {
     }
 
     public Course createCourse(Course course) {
-        return courseRepository.create(course);
+        return courseRepository.save(course);
     }
 
     public Course updateCourse(Long id, Course course) {
-        return courseRepository.update(id, course);
+        Course existing = getCourseById(id);
+        existing.setTitle(course.getTitle());
+        existing.setStatus(course.getStatus());
+        existing.setInstructor(course.getInstructor());
+        return courseRepository.save(existing);
     }
 
     public Course deleteCourseById(Long id) {

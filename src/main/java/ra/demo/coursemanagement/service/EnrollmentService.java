@@ -3,16 +3,16 @@ package ra.demo.coursemanagement.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ra.demo.coursemanagement.model.entity.StudentEnrollment;
-import ra.demo.coursemanagement.repository.EnrollmentRepository;
+import ra.demo.coursemanagement.repository.StudentEnrollmentRepository;
 
 import java.util.List;
 
 @Service
 public class EnrollmentService {
-    private final EnrollmentRepository enrollmentRepository;
+    private final StudentEnrollmentRepository enrollmentRepository;
 
     @Autowired
-    public EnrollmentService(EnrollmentRepository enrollmentRepository) {
+    public EnrollmentService(StudentEnrollmentRepository enrollmentRepository) {
         this.enrollmentRepository = enrollmentRepository;
     }
 
@@ -26,11 +26,14 @@ public class EnrollmentService {
     }
 
     public StudentEnrollment createEnrollment(StudentEnrollment enrollment) {
-        return enrollmentRepository.create(enrollment);
+        return enrollmentRepository.save(enrollment);
     }
 
     public StudentEnrollment updateEnrollment(Long id, StudentEnrollment enrollment) {
-        return enrollmentRepository.update(id, enrollment);
+        StudentEnrollment existing = getEnrollmentById(id);
+        existing.setStudent(enrollment.getStudent());
+        existing.setCourse(enrollment.getCourse());
+        return enrollmentRepository.save(existing);
     }
 
     public StudentEnrollment deleteEnrollmentById(Long id) {
