@@ -2,6 +2,7 @@ package ra.demo.coursemanagement.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ra.demo.coursemanagement.exception.ResourceNotFoundException;
 import ra.demo.coursemanagement.model.entity.Instructor;
 import ra.demo.coursemanagement.repository.InstructorRepository;
 
@@ -22,7 +23,7 @@ public class InstructorService {
 
     public Instructor getInstructorById(Long id) {
         return instructorRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Instructor not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Instructor not found"));
     }
 
     public Instructor createInstructor(Instructor instructor) {

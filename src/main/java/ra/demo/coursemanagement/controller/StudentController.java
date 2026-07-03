@@ -28,18 +28,21 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Student>> createStudent(@RequestBody StudentCreateRequest request) {
-        if (request.getName() == null || request.getName().isBlank()
-                || request.getEmail() == null || request.getEmail().isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
-        }
+    public ResponseEntity<ApiResponse<Void>> createStudent(@RequestBody StudentCreateRequest request) {
+        validateStudentRequest(request);
 
         Student student = new Student();
         student.setName(request.getName());
         student.setEmail(request.getEmail());
-        Student created = studentService.createStudent(student);
+        studentService.createStudent(student);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new ApiResponse<>(true, "Sinh viên tạo mới thành công", created));
+                .body(new ApiResponse<>(true, "Sinh viên tạo mới thành công", null));
+    }
+
+    private void validateStudentRequest(StudentCreateRequest request) {
+        if (request.getName() == null || request.getName().isBlank()
+                || request.getEmail() == null || request.getEmail().isBlank()) {
+            throw new IllegalArgumentException("Dữ liệu đầu vào không hợp lệ");
+        }
     }
 }

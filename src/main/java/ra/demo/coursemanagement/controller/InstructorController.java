@@ -29,58 +29,41 @@ public class InstructorController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<Instructor>> getInstructorById(@PathVariable Long id) {
-        try {
-            Instructor instructor = instructorService.getInstructorById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Lấy thông tin thành công", instructor));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
-        }
+        Instructor instructor = instructorService.getInstructorById(id);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Lấy thông tin thành công", instructor));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody InstructorCreateRequest request) {
-        if (request.getName() == null || request.getName().isBlank()
-                || request.getEmail() == null || request.getEmail().isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
-        }
+    public ResponseEntity<ApiResponse<Void>> createInstructor(@RequestBody InstructorCreateRequest request) {
+        validateInstructorRequest(request);
         Instructor instructor = new Instructor();
         instructor.setName(request.getName());
         instructor.setEmail(request.getEmail());
-        Instructor created = instructorService.createInstructor(instructor);
+        instructorService.createInstructor(instructor);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new ApiResponse<>(true, "Thêm mới thành công", created));
+                .body(new ApiResponse<>(true, "Thêm mới thành công", null));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable Long id, @RequestBody InstructorCreateRequest request) {
-        if (request.getName() == null || request.getName().isBlank()
-                || request.getEmail() == null || request.getEmail().isBlank()) {
-            return ResponseEntity.badRequest()
-                    .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
-        }
-
-        try {
-            Instructor instructor = new Instructor();
-            instructor.setName(request.getName());
-            instructor.setEmail(request.getEmail());
-            Instructor updated = instructorService.updateInstructor(id, instructor);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Cập nhật thành công", updated));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
-        }
+    public ResponseEntity<ApiResponse<Void>> updateInstructor(@PathVariable Long id, @RequestBody InstructorCreateRequest request) {
+        validateInstructorRequest(request);
+        Instructor instructor = new Instructor();
+        instructor.setName(request.getName());
+        instructor.setEmail(request.getEmail());
+        instructorService.updateInstructor(id, instructor);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Cập nhật thành công", null));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Instructor>> deleteInstructorById(@PathVariable Long id) {
-        try {
-            Instructor deleted = instructorService.deleteInstructorById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Xóa thành công", deleted));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
+        Instructor deleted = instructorService.deleteInstructorById(id);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Xóa thành công", deleted));
+    }
+
+    private void validateInstructorRequest(InstructorCreateRequest request) {
+        if (request.getName() == null || request.getName().isBlank()
+                || request.getEmail() == null || request.getEmail().isBlank()) {
+            throw new IllegalArgumentException("Dữ liệu đầu vào không hợp lệ");
         }
     }
 }

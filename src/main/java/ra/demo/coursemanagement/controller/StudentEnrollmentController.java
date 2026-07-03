@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import ra.demo.coursemanagement.model.entity.StudentEnrollment;
 import ra.demo.coursemanagement.model.request.EnrollmentCreateRequest;
 import ra.demo.coursemanagement.model.response.ApiResponse;
 import ra.demo.coursemanagement.service.StudentEnrollmentService;
@@ -20,19 +19,13 @@ public class StudentEnrollmentController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<StudentEnrollment>> enrollStudent(@RequestBody EnrollmentCreateRequest request) {
+    public ResponseEntity<ApiResponse<Void>> enrollStudent(@RequestBody EnrollmentCreateRequest request) {
         if (request.getStudentId() == null || request.getCourseId() == null) {
-            return ResponseEntity.badRequest()
-                    .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
+            throw new IllegalArgumentException("Dữ liệu đầu vào không hợp lệ");
         }
 
-        try {
-            StudentEnrollment enrollment = enrollmentService.enrollStudent(request.getStudentId(), request.getCourseId());
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(new ApiResponse<>(true, "Gán sinh viên vào khóa học thành công", enrollment));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
-        }
+        enrollmentService.enrollStudent(request.getStudentId(), request.getCourseId());
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ApiResponse<>(true, "Gán sinh viên vào khóa học thành công", null));
     }
 }

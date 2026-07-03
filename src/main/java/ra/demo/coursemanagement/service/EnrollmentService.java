@@ -2,6 +2,7 @@ package ra.demo.coursemanagement.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ra.demo.coursemanagement.exception.ResourceNotFoundException;
 import ra.demo.coursemanagement.model.entity.StudentEnrollment;
 import ra.demo.coursemanagement.repository.StudentEnrollmentRepository;
 
@@ -22,7 +23,7 @@ public class EnrollmentService {
 
     public StudentEnrollment getEnrollmentById(Long id) {
         return enrollmentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Enrollment not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Enrollment not found"));
     }
 
     public StudentEnrollment createEnrollment(StudentEnrollment enrollment) {

@@ -28,50 +28,32 @@ public class EnrollmentController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<StudentEnrollment>> getEnrollmentById(@PathVariable Long id) {
-        try {
-            StudentEnrollment enrollment = enrollmentService.getEnrollmentById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Lấy thông tin thành công", enrollment));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
-        }
+        StudentEnrollment enrollment = enrollmentService.getEnrollmentById(id);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Lấy thông tin thành công", enrollment));
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<StudentEnrollment>> createEnrollment(@RequestBody StudentEnrollment enrollment) {
+    public ResponseEntity<ApiResponse<Void>> createEnrollment(@RequestBody StudentEnrollment enrollment) {
         if (enrollment.getStudent() == null || enrollment.getCourse() == null) {
-            return ResponseEntity.badRequest()
-                    .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
+            throw new IllegalArgumentException("Dữ liệu đầu vào không hợp lệ");
         }
-        StudentEnrollment created = enrollmentService.createEnrollment(enrollment);
+        enrollmentService.createEnrollment(enrollment);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new ApiResponse<>(true, "Thêm mới thành công", created));
+                .body(new ApiResponse<>(true, "Thêm mới thành công", null));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<StudentEnrollment>> updateEnrollment(@PathVariable Long id, @RequestBody StudentEnrollment enrollment) {
+    public ResponseEntity<ApiResponse<Void>> updateEnrollment(@PathVariable Long id, @RequestBody StudentEnrollment enrollment) {
         if (enrollment.getStudent() == null || enrollment.getCourse() == null) {
-            return ResponseEntity.badRequest()
-                    .body(new ApiResponse<>(false, "Dữ liệu đầu vào không hợp lệ", null));
+            throw new IllegalArgumentException("Dữ liệu đầu vào không hợp lệ");
         }
-
-        try {
-            StudentEnrollment updated = enrollmentService.updateEnrollment(id, enrollment);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Cập nhật thành công", updated));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
-        }
+        enrollmentService.updateEnrollment(id, enrollment);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Cập nhật thành công", null));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<StudentEnrollment>> deleteEnrollmentById(@PathVariable Long id) {
-        try {
-            StudentEnrollment deleted = enrollmentService.deleteEnrollmentById(id);
-            return ResponseEntity.ok(new ApiResponse<>(true, "Xóa thành công", deleted));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(new ApiResponse<>(false, e.getMessage(), null));
-        }
+        StudentEnrollment deleted = enrollmentService.deleteEnrollmentById(id);
+        return ResponseEntity.ok(new ApiResponse<>(true, "Xóa thành công", deleted));
     }
 }
